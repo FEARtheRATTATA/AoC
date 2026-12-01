@@ -1,0 +1,1 @@
+print((lambda lst: (lst[0][0]*lst[1][0]*lst[2][0]))(sorted((lambda lst: [(int(x), len([y for y in lst if x == y])) for x in set(lst)])(open("input.txt", "r").read().splitlines()),key=lambda x: x[1], reverse=True)[:3]))
