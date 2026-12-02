@@ -1,0 +1,1 @@
+print((lambda program: sum([(x - program[i] - 1) % 6 + 1 for i, x in enumerate(program[1:])]))([0] + ["roygbv".index(x) for x in open("input.txt").read()]))
