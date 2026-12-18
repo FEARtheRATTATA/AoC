@@ -1,4 +1,5 @@
 import math
+import time
 
 with open("input.txt") as infile:
     text = infile.read()
@@ -41,7 +42,7 @@ def astar(region):
     prio_queue = [[]]
 
     def minkey(elem):
-        return sum(d[e] + elem[0] for e in elem[1:])
+        return max(d[e] + elem[0] for e in elem[1:])
 
     def terrain(pos):
         return region[int(pos.real)][int(pos.imag)]
@@ -59,6 +60,9 @@ def astar(region):
         while len(prio_queue[N]) == 0:
             N += 1
         elem = prio_queue[N].pop()
+        if tuple(elem[1:]) in visited:
+            continue
+        visited.add(tuple(elem[1:]))
 
         for move in (1, -1, 1j, -1j):
             nmove = [elem[0] + 1]
@@ -70,18 +74,18 @@ def astar(region):
 
                 nmove.append(pos)
 
-            if tuple(nmove[1:]) not in visited:
-                if all(terrain(pos) == "S" for pos in nmove[1:]):
-                    return nmove
-                k = minkey(nmove)
-                while len(prio_queue) <= k:
-                    prio_queue.append([])
-                visited.add(tuple(nmove[1:]))
-                prio_queue[k].append(nmove)
+            if all(terrain(pos) == "S" for pos in nmove[1:]):
+                return nmove
+            k = minkey(nmove)
+            while len(prio_queue) <= k:
+                prio_queue.append([])
+            prio_queue[k].append(nmove)
     return -1
 
+start = time.time()
 ans = []
 for region in regions:
     ans.append(astar(region)[0])
 print(ans)
 print(math.prod(ans))
+print("time taken: ", time.time() - start)
