@@ -74,6 +74,23 @@ def astar(area):
     print(Ss)
     print(shelters)
 
+    d = {}
+    def flood(sh):
+        queue = [[sh]]
+        N = 0
+        while len(queue[N]) > 0:
+            it = queue[N].pop()
+            d[it] = N
+
+
+
+
+
+    for sh in shelters:
+        flood(sh)
+
+    print(d)
+
     def dist(S, sh):
         return abs(sh.real - S.real) + abs(sh.imag - S.imag)
 
